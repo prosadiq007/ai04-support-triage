@@ -1,0 +1,8 @@
+cd ai04-support-triage
+git init
+git add .
+git commit -m "Add full AI-04 triage project"
+git branch -M main
+git remote remove origin 2>/dev/null
+git remote add origin https://github.com/prosadiq007/ai04-support-triage.git
+git push -u origin main --force
