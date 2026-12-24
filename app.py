@@ -181,9 +181,9 @@ def data_warnings(df):
 
 def ticket_counts(df):
     by_channel = (df.groupby("channel").size().reindex(CHANNELS, fill_value=0)
-                  .rename("open_tickets").reset_index())
+                  .rename("ticket_count").reset_index())
     by_tier = (df.groupby("customer_tier").size().reindex(TIERS, fill_value=0)
-               .rename("open_tickets").reset_index())
+               .rename("ticket_count").reset_index())
     return by_channel, by_tier
 
 
@@ -257,8 +257,8 @@ def chat_messages(df, question, history):
     else:
         system = CHAT_PROMPT
         by_channel, by_tier = ticket_counts(df)
-        channel_text = ", ".join(f"{r.channel}: {r.open_tickets}" for r in by_channel.itertuples())
-        tier_text = ", ".join(f"{r.customer_tier}: {r.open_tickets}" for r in by_tier.itertuples())
+        channel_text = ", ".join(f"{r.channel}: {r.ticket_count}" for r in by_channel.itertuples())
+        tier_text = ", ".join(f"{r.customer_tier}: {r.ticket_count}" for r in by_tier.itertuples())
         lines = [ticket_json(row) for _, row in relevant_tickets(df, question)[PROMPT_COLUMNS].iterrows()]
         context = (f"Totals: {len(df)} tickets. By channel: {channel_text}. By tier: {tier_text}.\n"
                    "Relevant tickets (JSON, one per line):\n" + "\n".join(lines))
@@ -442,7 +442,7 @@ def welcome_message(df):
     enterprise = int((df["customer_tier"] == "Enterprise").sum())
     dates = df["created_at"].dropna()
     span = f" from {dates.min():%d %b %Y} to {dates.max():%d %b %Y}" if len(dates) else ""
-    channels = ", ".join(f"{r.channel} {r.open_tickets}" for r in by_channel.itertuples())
+    channels = ", ".join(f"{r.channel} {r.ticket_count}" for r in by_channel.itertuples())
     return (f"Hi! 👋 I've loaded **{len(df)} tickets**{span}.\n\n"
             f"- **{enterprise}** are from Enterprise customers\n"
             f"- By channel: {channels}\n\n"
@@ -461,7 +461,7 @@ def answer_enterprise(df, triaged=None):
 
 def answer_channels(df, triaged=None):
     by_channel, _ = ticket_counts(df)
-    lines = [f"- {r.channel}: **{r.open_tickets}**" for r in by_channel.itertuples()]
+    lines = [f"- {r.channel}: **{r.ticket_count}**" for r in by_channel.itertuples()]
     return "Tickets by channel:\n" + "\n".join(lines)
 
 
@@ -483,12 +483,12 @@ QUICK_ANSWERS = {
 
 def channel_series(df):
     by_channel, _ = ticket_counts(df)
-    return by_channel.set_index("channel")["open_tickets"]
+    return by_channel.set_index("channel")["ticket_count"]
 
 
 def tier_series(df):
     _, by_tier = ticket_counts(df)
-    return by_tier.set_index("customer_tier")["open_tickets"]
+    return by_tier.set_index("customer_tier")["ticket_count"]
 
 
 def triage_series(triaged):
@@ -570,10 +570,10 @@ def triage_page(df, api_key):
     by_channel, by_tier = ticket_counts(df)
     col1, col2 = st.columns(2)
     with col1:
-        st.write("Open tickets by channel")
+        st.write("Tickets by channel")
         st.dataframe(by_channel, hide_index=True)
     with col2:
-        st.write("Open tickets by customer tier")
+        st.write("Tickets by customer tier")
         st.dataframe(by_tier, hide_index=True)
 
     if st.button("🚀 Run triage", type="primary", disabled=not api_key):
