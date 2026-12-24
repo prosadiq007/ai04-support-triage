@@ -28,7 +28,7 @@ TEAM_FOR_CATEGORY = {
     "Billing": "billing", "Technical": "technical support", "Account": "account",
     "Feature Request": "product", "Other": "support",
 }
-BATCH_SIZE = 10
+BATCH_SIZE = 5
 MAX_ATTEMPTS = 2
 MAX_REPLY_WORDS = 100
 CHAT_TICKETS = 15
