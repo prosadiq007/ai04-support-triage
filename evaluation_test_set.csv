@@ -1,0 +1,21 @@
+ticket_id,expected_category,expected_priority
+TKT-1001,Billing,P2
+TKT-1002,Feature Request,P4
+TKT-1003,Feature Request,P4
+TKT-1005,Technical,P1
+TKT-1006,Other,P4
+TKT-1007,Technical,P1
+TKT-1009,Account,P3
+TKT-1011,Account,P2
+TKT-1014,Technical,P2
+TKT-1016,Billing,P2
+TKT-1018,Billing,P2
+TKT-1023,Technical,P1
+TKT-1032,Billing,P2
+TKT-1040,Technical,P1
+TKT-1042,Account,P2
+TKT-1050,Feature Request,P3
+TKT-1055,Technical,P1
+TKT-1060,Account,P2
+TKT-1078,Other,P4
+TKT-1084,Technical,P1
